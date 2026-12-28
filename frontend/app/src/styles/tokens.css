@@ -1,0 +1,83 @@
+/* Design tokens for the operator cabinet (feature 002, contracts/ui-tokens.md).
+   Light values come from the approved mockup B; dark values are checked by contrast.test.ts. */
+
+@font-face {
+  font-family: "Onest";
+  src: url("/assets/fonts/Onest-Variable.ttf") format("truetype");
+  font-weight: 100 900;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Martian Mono";
+  src: url("/assets/fonts/MartianMono-Variable.ttf") format("truetype");
+  font-weight: 100 800;
+  font-stretch: 75% 112.5%;
+  font-display: swap;
+}
+
+:root {
+  color-scheme: light;
+  --bg: #f7f6f3;
+  --surface: #ffffff;
+  --sunk: #f1efeb;
+  --line: #e4e1da;
+  --line-strong: #cfcac0;
+  --field-line: #857f74;
+  --ink: #1f2328;
+  --ink-2: #454a50;
+  --muted: #5f646a;
+  --accent: #1d5c63;
+  --accent-hover: #174b51;
+  --accent-tint: #e6eff0;
+  --on-accent: #ffffff;
+  --dec-bg: #fdf3df;
+  --dec-ink: #6e4300;
+  --con-bg: #fbe5d2;
+  --con-ink: #a84a0c;
+  --done-bg: #e3ecf8;
+  --done-ink: #1b4c86;
+  --focus: #1d5c63;
+
+  --font-sans: "Onest", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: "Martian Mono", ui-monospace, "Cascadia Mono", monospace;
+  --fs-table: 13px;
+  --fs-panel: 14px;
+  --fs-title: 18px;
+  --fs-small: 12px;
+  --row-h: 36px;
+  --radius: 6px;
+  --s1: 4px;
+  --s2: 8px;
+  --s3: 12px;
+  --s4: 16px;
+  --s6: 24px;
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #16181b;
+  --surface: #1e2125;
+  --sunk: #191b1e;
+  --line: #30343a;
+  --line-strong: #454a51;
+  --field-line: #7b818a;
+  --ink: #e8e6e1;
+  --ink-2: #c4c2bc;
+  --muted: #9a9fa6;
+  --accent: #6fb6bd;
+  --accent-hover: #86c4ca;
+  --accent-tint: #1d3134;
+  --on-accent: #0f2427;
+  --dec-bg: #3a2c12;
+  --dec-ink: #f3cf8e;
+  --con-bg: #40220f;
+  --con-ink: #f6ad7a;
+  --done-bg: #16263b;
+  --done-ink: #9cc1ee;
+  --focus: #8fd0d6;
+}
+
+/* Laptop screens (1366 x 768): denser rows, plan.md "Target Platform". */
+@media (max-height: 800px) {
+  :root { --row-h: 32px; }
+}

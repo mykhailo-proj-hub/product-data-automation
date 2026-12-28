@@ -1,0 +1,66 @@
+[build-system]
+requires = ["setuptools==83.0.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "product-data-mvp-worker"
+version = "0.1.0"
+description = "Evidence-first worker for product-data automation"
+requires-python = ">=3.12"
+dependencies = [
+  "Pillow==12.3.0",
+  "fastapi==0.141.1",
+  "google-auth==2.56.3",
+  "google-auth-oauthlib==1.4.0",
+  "httpx==0.28.1",
+  "openai==2.52.0",
+  "openpyxl==3.1.5",
+  "playwright==1.62.0",
+  "psycopg[binary]==3.3.4",
+  "pydantic==2.13.4",
+  "pydantic-settings==2.14.2",
+  "pymupdf==1.28.0",
+  "python-magic==0.4.27",
+  "requests==2.34.2",
+  "uvicorn[standard]==0.52.1"
+]
+
+[project.optional-dependencies]
+dev = ["pytest==9.1.1"]
+
+[project.scripts]
+product-mvp-collection-admin = "product_mvp.collection.admin:main"
+product-mvp-collection-catalog = "product_mvp.collection.catalog_cli:main"
+product-mvp-collection-grants = "product_mvp.collection.grant_cli:main"
+product-mvp-collection-profiles = "product_mvp.collection.profile_cli:main"
+product-mvp-collection-worker = "product_mvp.collection.runtime:main"
+product-mvp-retained-project = "product_mvp.operator.retained_project_cli:main"
+product-mvp-import-rules = "product_mvp.inputs.rules_import:main"
+product-mvp-google-auth = "product_mvp.integrations.google.auth:main"
+product-mvp-inspect-sheet = "product_mvp.integrations.google.inspect:main"
+product-mvp-import-snapshot = "product_mvp.inputs.snapshot_import:main"
+product-mvp-verify-snapshot = "product_mvp.inputs.snapshot_verify:main"
+product-mvp-run-adapter = "product_mvp.runtime.adapter_run:main"
+product-mvp-prepare-runtime = "product_mvp.runtime.setup:main"
+product-mvp-execute-runtime = "product_mvp.runtime.execute:main"
+product-mvp-fallback-review = "product_mvp.evidence.fallback:main"
+product-mvp-ai-draft = "product_mvp.ai.runtime:main"
+product-mvp-weight-draft = "product_mvp.fields.measurements.workflow:main"
+product-mvp-local-export = "product_mvp.export.local:main"
+product-mvp-build-supervised = "product_mvp.training.training:main"
+product-mvp-capture-supervised-evidence = "product_mvp.training.evidence:main"
+product-mvp-pair-supervised-evidence = "product_mvp.training.pairing:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+
+
+[tool.setuptools.package-data]
+"product_mvp.collection" = ["public_suffix_list.dat"]
+"product_mvp.collection.search" = ["american_lubrication_passport_v1.json"]
+
+[tool.pytest.ini_options]
+addopts = "-q"
+pythonpath = ["src"]
+testpaths = ["tests"]

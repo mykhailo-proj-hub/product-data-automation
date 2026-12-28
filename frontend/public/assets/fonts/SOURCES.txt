@@ -1,0 +1,7 @@
+# Fonts from github.com/google/fonts (SIL OFL 1.1). Owner permission: 2026-11-03.
+# Onest: commit 4c1db3aec83c67dd223dd82a68c039cab30917a9 ofl/onest
+# Martian Mono: commit c8bba5c4a69195e4fabc69d75136814c65fe0cf5 ofl/martianmono
+966c5c29b4755da84b6854d5c21dd4eaa2420225d0e9874de602de176d4a9f31 *Onest-Variable.ttf (upstream name Onest[wght].ttf)
+071195d8806e226faeee60259c28ca67b458227af5195a73f5cfcab06e3003bc *Onest-OFL.txt
+c3467843ec1c2574b05fbcfd7147c7bfbcf63ddca8fc2bcb9d117f1bfb1b22e7 *MartianMono-Variable.ttf (upstream name MartianMono[wdth,wght].ttf)
+ddafd2c3f37ef1d83ef284ca63e159befd3820850c5e9eded14ca52eee92c256 *MartianMono-OFL.txt

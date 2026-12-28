@@ -1,0 +1,230 @@
+{
+  "derivedFromCaptures": [
+    {
+      "evidenceRole": "DISCOVERY",
+      "ref": "0a98a8b6-63c0-4113-bc3a-d032fd2a057d",
+      "sha256": "caffcd445898bf610378e26ad2fc50fe2cc8278580c4f5b6c0a579836fc67eb3"
+    },
+    {
+      "evidenceRole": "DISCOVERY",
+      "ref": "200c9c41-d77e-448a-ad75-d2a0b56190f0",
+      "sha256": "242e27f75682b00c1d4cf9f6486eb801a54bd9ae31e96f3a25a8061c4287c017"
+    },
+    {
+      "evidenceRole": "DISCOVERY",
+      "ref": "2d7283fb-d448-463e-a46e-8c709de0fd47",
+      "sha256": "3a90636fe15075cd1c07b52fe1ceefc839442815cbf8ddf2f7391a292961990d"
+    },
+    {
+      "evidenceRole": "DISCOVERY",
+      "ref": "5814107f-4278-4a06-9d0c-5b2b4a3480e7",
+      "sha256": "cbf578bf8112e12156953ef982b007d4563d4fb1cd1e920213a87b9150764bac"
+    },
+    {
+      "evidenceRole": "DISCOVERY",
+      "ref": "5b782750-df37-43fd-a3b1-0b60afe82530",
+      "sha256": "a27aaf876cac46a25acb9e3bd57eeff8c544c3071e6bd539ff4a82fc703c1053"
+    },
+    {
+      "evidenceRole": "DISCOVERY",
+      "ref": "60e9c01d-1393-4bdc-90f5-ed2565d23ffc",
+      "sha256": "25b7f08e2cad834ab581d0a70616cad914f7473f673043734795786bc9cecbdc"
+    },
+    {
+      "evidenceRole": "DISCOVERY",
+      "ref": "6303dcfb-7379-4dec-8baf-7c3cd9f2c2d5",
+      "sha256": "4296bdf99724af820f7ba09d74f6485b2971dad9a26b52587275ca7d04c483e1"
+    },
+    {
+      "evidenceRole": "DISCOVERY",
+      "ref": "662f0c81-4d25-4962-ac4f-60a58840e47d",
+      "sha256": "e9bb0c65cde5507a054f8d8d70b4908583234e19b69ce9e5dee0b91639d6c38f"
+    },
+    {
+      "evidenceRole": "DISCOVERY",
+      "ref": "6c4d12e4-1988-4dd4-91e8-d6882d852bcd",
+      "sha256": "01d5d5e9d68c858bf225f19a84b1d8a13888f01dc698817d42a431cb0d8dbeb5"
+    },
+    {
+      "evidenceRole": "DISCOVERY",
+      "ref": "6e680ffe-9ef6-41b7-926b-82ae4c7a773c",
+      "sha256": "74c41795f9f3e9aa8ca25f7aef51655ef902af0fdde66bc71d5dc38056247edb"
+    },
+    {
+      "evidenceRole": "DISCOVERY",
+      "ref": "7c17aa45-ca98-422e-8103-f07531dadae7",
+      "sha256": "d1a9e4f38eb76e212de7c60050582c998e894ff62c8ff5b9da940909a387ec59"
+    },
+    {
+      "evidenceRole": "DISCOVERY",
+      "ref": "9fa67d94-7034-422c-9061-a4ae11c6b901",
+      "sha256": "68ac0a4acb337c4f8935f26ba4f7acaf2d9ad393b646b9984b9ba1162086b6f7"
+    },
+    {
+      "evidenceRole": "DISCOVERY",
+      "ref": "b847f61b-dfcc-4c33-923a-495cb1062b7c",
+      "sha256": "34f4562c5782124df968ad79590746597095945580edc8adf53c5e99b4a3931e"
+    },
+    {
+      "evidenceRole": "DISCOVERY",
+      "ref": "b991fca1-253a-4bcd-87f2-9a013ff67cd3",
+      "sha256": "6e4521e8417cfdee9d1ab0a13be9c294db7f1adb969572077fb27bf16d63e61c"
+    },
+    {
+      "evidenceRole": "DISCOVERY",
+      "ref": "bc59dc82-3974-4106-871a-36c6cc818015",
+      "sha256": "7a4a2b12b6fcc4d7a41c3653d3863b3fd269283836b24beff6030588ab643ba5"
+    },
+    {
+      "evidenceRole": "DISCOVERY",
+      "ref": "c2e3d7c9-2748-4a71-8a70-e2f4f6a2d113",
+      "sha256": "1b18327a3499cbc926516258251d24c9969a9702ef3f540c8cca5a95d2cdef70"
+    },
+    {
+      "evidenceRole": "DISCOVERY",
+      "ref": "d180a268-90b6-43b3-9f02-df3a726ca4f4",
+      "sha256": "dff78ff4a0bd63eb84f7e382c9562d94d3c1a77193b4ac6deda59444931de2bf"
+    },
+    {
+      "evidenceRole": "DISCOVERY",
+      "ref": "e279dc7c-b7fc-4d57-9db8-8cfdb9aa9262",
+      "sha256": "1469158f473881c9ce9e518f06f9ffd5b2615a57e11e4f04408ea9ac2710b6fd"
+    },
+    {
+      "evidenceRole": "DISCOVERY",
+      "ref": "e3bb86a9-31de-4367-8e39-3e2a8ef98a2c",
+      "sha256": "145c1b7f624c4f4f601f228097f53b1abf0cec10b35dd2496fd576af78e295ce"
+    },
+    {
+      "evidenceRole": "DISCOVERY",
+      "ref": "e6479479-7b98-4252-af0d-323ea1c416a6",
+      "sha256": "cfb4ae808cc3ca453d26305068f187543d463874188662dcde1b21e1797d9e10"
+    },
+    {
+      "evidenceRole": "DISCOVERY",
+      "ref": "a83c2392-2b88-425e-a5ee-ab18db73d567",
+      "sha256": "a0b721de12c29105739fab7c40e56b67eabf8d90e8f77759c5f60de805a41590"
+    },
+    {
+      "evidenceRole": "CONFIRMATION",
+      "ref": "1e95aa10-0ef9-48e3-87f2-bf7dd836ced0",
+      "sha256": "3f199939cceb206dc5dbaf73ef8619aa014a22c224829577c9e8f236d6ddc16a"
+    },
+    {
+      "evidenceRole": "CONFIRMATION",
+      "ref": "4329aebc-1f99-4b65-9bae-910034005a41",
+      "sha256": "9e2b67f8b53aa43a733c1c1ee447a6412aa6515bdfc638d77e94c71718524b49"
+    },
+    {
+      "evidenceRole": "CONFIRMATION",
+      "ref": "ee29dfaf-4712-4e77-9e86-2631512dcbe5",
+      "sha256": "2a4f16709bd5baf78003d59087e8b95bf4235e6bb53caad077e4db5ec76d16e8"
+    }
+  ],
+  "effectiveIntervalMilliseconds": 5050,
+  "format": "M02_DOMAIN_PASSPORT_V1",
+  "origin": "https://www.americanlube.com",
+  "platform": {
+    "indicators": [],
+    "name": "UNKNOWN"
+  },
+  "robots": {
+    "crawlDelayMilliseconds": null,
+    "reason": "ROBOTS_NOT_PRESENT",
+    "response": {
+      "bodyBase64": "PCFET0NUWVBFIGh0bWw+CjxodG1sPgo8aGVhZD4KPHRpdGxlPjQwNCBOb3QgRm91bmQ8L3RpdGxlPgo8L2hlYWQ+Cjxib2R5Pgo8aDE+Tm90IEZvdW5kPC9oMT4KPHA+VGhlIHJlcXVlc3RlZCBVUkwgd2FzIG5vdCBmb3VuZCBvbiB0aGlzIHNlcnZlci48L3A+CjwvYm9keT4KPC9odG1sPg==",
+      "complete": true,
+      "status": 404
+    },
+    "rules": [],
+    "sitemaps": [],
+    "state": "NO_RULES"
+  },
+  "searchForms": [],
+  "sitemap": {
+    "probeUrls": [
+      "https://www.americanlube.com/sitemap.xml",
+      "https://www.americanlube.com/sitemap_index.xml"
+    ],
+    "state": "UNCONFIRMED",
+    "urls": [],
+    "verifiedUrls": []
+  },
+  "state": "PROPOSED",
+  "urlForm": {
+    "case": "lower",
+    "confirmations": [
+      {
+        "canonical": "https://www.americanlube.com/item/tim-131-4/",
+        "captureRef": "1e95aa10-0ef9-48e3-87f2-bf7dd836ced0",
+        "captureSha256": "fc62be63f56489b593ac1554da414f916ac696b3ca329431ad971c5ea3b6b1d7",
+        "decision": "ACCEPTED",
+        "evidenceKind": "OFFLINE_DERIVATION",
+        "extractionSha256": "2abaf31793910b056e2f16b35f6f62d27619f0d1bbf6ba0c04346fc3beb63719",
+        "gateReason": "EXACT_PART_MICRODATA_PRODUCT_OWNER_V1",
+        "kind": "EXACT_PRODUCT",
+        "productID": "TIM-131-4",
+        "sourceSha256": "3f199939cceb206dc5dbaf73ef8619aa014a22c224829577c9e8f236d6ddc16a"
+      },
+      {
+        "canonical": "https://www.americanlube.com/item/tim-4418-100s/",
+        "captureRef": "4329aebc-1f99-4b65-9bae-910034005a41",
+        "captureSha256": "c22af28f15bdc06562b75ac6146f385967a318f64577c54dc3d6efd5590d74fb",
+        "decision": "ACCEPTED",
+        "evidenceKind": "OFFLINE_DERIVATION",
+        "extractionSha256": "09b587ff872e742b760f201a425dc2ee2c89bd27871d9b7c4c3ef55d24764e3e",
+        "gateReason": "EXACT_PART_MICRODATA_PRODUCT_OWNER_V1",
+        "kind": "EXACT_PRODUCT",
+        "productID": "TIM-4418-100S",
+        "sourceSha256": "9e2b67f8b53aa43a733c1c1ee447a6412aa6515bdfc638d77e94c71718524b49"
+      },
+      {
+        "canonical": "https://www.americanlube.com/item/tim-4418-25s/",
+        "captureRef": "ee29dfaf-4712-4e77-9e86-2631512dcbe5",
+        "captureSha256": "3d4edc15518feea6cf7784f17b6d4eb249f78246fc584d03c8c1db33d857cc7b",
+        "decision": "ACCEPTED",
+        "evidenceKind": "OFFLINE_DERIVATION",
+        "extractionSha256": "60a44584e4027f69671e3efec4d2242bd628fa7b68e6db39645875d5c9a9066a",
+        "gateReason": "EXACT_PART_MICRODATA_PRODUCT_OWNER_V1",
+        "kind": "EXACT_PRODUCT",
+        "productID": "TIM-4418-25S",
+        "sourceSha256": "2a4f16709bd5baf78003d59087e8b95bf4235e6bb53caad077e4db5ec76d16e8"
+      }
+    ],
+    "samples": [
+      {
+        "canonical": "https://www.americanlube.com/item/tim-4418-75s/",
+        "captureRef": "6c4d12e4-1988-4dd4-91e8-d6882d852bcd",
+        "kind": "VISIBLE_LINK",
+        "productID": "TIM-4418-75S"
+      },
+      {
+        "canonical": "https://www.americanlube.com/item/tim-131-4/",
+        "captureRef": "6c4d12e4-1988-4dd4-91e8-d6882d852bcd",
+        "kind": "VISIBLE_LINK",
+        "productID": "TIM-131-4"
+      },
+      {
+        "canonical": "https://www.americanlube.com/item/tim-4418-100s/",
+        "captureRef": "6c4d12e4-1988-4dd4-91e8-d6882d852bcd",
+        "kind": "VISIBLE_LINK",
+        "productID": "TIM-4418-100S"
+      },
+      {
+        "canonical": "https://www.americanlube.com/item/tim-4418-25s/",
+        "captureRef": "b991fca1-253a-4bcd-87f2-9a013ff67cd3",
+        "kind": "VISIBLE_LINK",
+        "productID": "TIM-4418-25S"
+      },
+      {
+        "canonical": "https://www.americanlube.com/item/tim-4418-50s/",
+        "captureRef": "b991fca1-253a-4bcd-87f2-9a013ff67cd3",
+        "kind": "VISIBLE_LINK",
+        "productID": "TIM-4418-50S"
+      }
+    ],
+    "state": "CONFIRMED",
+    "template": "https://www.americanlube.com/item/{part}/"
+  },
+  "userAgent": "ProductMVPCollector"
+}

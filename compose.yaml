@@ -1,0 +1,602 @@
+name: ${COMPOSE_PROJECT_NAME:-product-mvp}
+
+services:
+  postgres:
+    image: postgres:17-alpine@sha256:6f30057d31f5861b66f3545d4821f987aacf1dd920765f0acadea0c58ff975b1
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-product_mvp}
+      POSTGRES_USER: ${POSTGRES_USER:-product_mvp_admin}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Copy .env.example to .env and set POSTGRES_PASSWORD}
+      WORKER_DB_USER: ${WORKER_DB_USER:-product_mvp_worker}
+      WORKER_DB_PASSWORD: ${WORKER_DB_PASSWORD:?Set WORKER_DB_PASSWORD in .env}
+      N8N_DB_USER: ${N8N_DB_USER:-product_mvp_n8n}
+      N8N_DB_PASSWORD: ${N8N_DB_PASSWORD:?Set N8N_DB_PASSWORD in .env}
+      TZ: Europe/Kyiv
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+      - ./db/init/000_roles.sh:/docker-entrypoint-initdb.d/000_roles.sh:ro
+      - ./db/migrations/001_initial.sql:/docker-entrypoint-initdb.d/001_initial.sql:ro
+      - ./db/migrations/002_input_snapshots.sql:/docker-entrypoint-initdb.d/002_input_snapshots.sql:ro
+      - ./db/migrations/003_snapshot_field_delete_guard.sql:/docker-entrypoint-initdb.d/003_snapshot_field_delete_guard.sql:ro
+      - ./db/migrations/004_snapshot_field_reference_guard.sql:/docker-entrypoint-initdb.d/004_snapshot_field_reference_guard.sql:ro
+      - ./db/migrations/005_seal_snapshot_children.sql:/docker-entrypoint-initdb.d/005_seal_snapshot_children.sql:ro
+      - ./db/migrations/006_project_context_adapter_runtime.sql:/docker-entrypoint-initdb.d/006_project_context_adapter_runtime.sql:ro
+      - ./db/migrations/007_lease_wall_clock.sql:/docker-entrypoint-initdb.d/007_lease_wall_clock.sql:ro
+      - ./db/migrations/008_atomic_claim_ledger.sql:/docker-entrypoint-initdb.d/008_atomic_claim_ledger.sql:ro
+      - ./db/migrations/009_runtime_snapshot_reuse.sql:/docker-entrypoint-initdb.d/009_runtime_snapshot_reuse.sql:ro
+      - ./db/migrations/010_source_applicability_decisions.sql:/docker-entrypoint-initdb.d/010_source_applicability_decisions.sql:ro
+      - ./db/migrations/011_operator_review_ledger.sql:/docker-entrypoint-initdb.d/011_operator_review_ledger.sql:ro
+      - ./db/migrations/012_runtime_pdf_fallback.sql:/docker-entrypoint-initdb.d/012_runtime_pdf_fallback.sql:ro
+      - ./db/migrations/013_ai_request_ledger.sql:/docker-entrypoint-initdb.d/013_ai_request_ledger.sql:ro
+      - ./db/migrations/014_accessories_collection.sql:/docker-entrypoint-initdb.d/014_accessories_collection.sql:ro
+      - ./db/migrations/015_operator_review_workflow.sql:/docker-entrypoint-initdb.d/015_operator_review_workflow.sql:ro
+      - ./db/migrations/016_operator_photo_selection.sql:/docker-entrypoint-initdb.d/016_operator_photo_selection.sql:ro
+      - ./db/migrations/017_m01_intake.sql:/docker-entrypoint-initdb.d/017_m01_intake.sql:ro
+      - ./db/migrations/018_m01_workflow.sql:/docker-entrypoint-initdb.d/018_m01_workflow.sql:ro
+      - ./db/migrations/019_m01_comment_marks.sql:/docker-entrypoint-initdb.d/019_m01_comment_marks.sql:ro
+      - ./db/migrations/020_m02_collection_admission.sql:/docker-entrypoint-initdb.d/020_m02_collection_admission.sql:ro
+      - ./db/migrations/021_m02_http_collection.sql:/docker-entrypoint-initdb.d/021_m02_http_collection.sql:ro
+      - ./db/migrations/022_m02_http_execution.sql:/docker-entrypoint-initdb.d/022_m02_http_execution.sql:ro
+      - ./db/migrations/023_m02_package_publication.sql:/docker-entrypoint-initdb.d/023_m02_package_publication.sql:ro
+      - ./db/migrations/024_m02_supervisor.sql:/docker-entrypoint-initdb.d/024_m02_supervisor.sql:ro
+      - ./db/migrations/025_m02_discovery.sql:/docker-entrypoint-initdb.d/025_m02_discovery.sql:ro
+      - ./db/migrations/026_m02_revalidation.sql:/docker-entrypoint-initdb.d/026_m02_revalidation.sql:ro
+      - ./db/migrations/027_m02_physical_stops.sql:/docker-entrypoint-initdb.d/027_m02_physical_stops.sql:ro
+      - ./db/migrations/028_m02_document_resources.sql:/docker-entrypoint-initdb.d/028_m02_document_resources.sql:ro
+      - ./db/migrations/029_m02_document_execution.sql:/docker-entrypoint-initdb.d/029_m02_document_execution.sql:ro
+      - ./db/migrations/030_writeback_receipts.sql:/docker-entrypoint-initdb.d/030_writeback_receipts.sql:ro
+      - ./db/migrations/031_bridge_row_bindings.sql:/docker-entrypoint-initdb.d/031_bridge_row_bindings.sql:ro
+      - ./db/migrations/032_discovery_revoked_capture_index.sql:/docker-entrypoint-initdb.d/032_discovery_revoked_capture_index.sql:ro
+      - ./db/migrations/033_writeback_integrity.sql:/docker-entrypoint-initdb.d/033_writeback_integrity.sql:ro
+      - ./db/migrations/034_operator_row_not_found.sql:/docker-entrypoint-initdb.d/034_operator_row_not_found.sql:ro
+      - ./db/migrations/035_m01_final_version_heads.sql:/docker-entrypoint-initdb.d/035_m01_final_version_heads.sql:ro
+      - ./db/migrations/036_review_release_references.sql:/docker-entrypoint-initdb.d/036_review_release_references.sql:ro
+      - ./db/migrations/037_operator_row_leave_empty.sql:/docker-entrypoint-initdb.d/037_operator_row_leave_empty.sql:ro
+      - ./db/migrations/038_operator_review_storage.sql:/docker-entrypoint-initdb.d/038_operator_review_storage.sql:ro
+      - ./db/migrations/040_operator_review_history_batch.sql:/docker-entrypoint-initdb.d/040_operator_review_history_batch.sql:ro
+      - ./db/migrations/041_operator_review_root_reads.sql:/docker-entrypoint-initdb.d/041_operator_review_root_reads.sql:ro
+      - ./db/migrations/042_operator_review_m04_projection.sql:/docker-entrypoint-initdb.d/042_operator_review_m04_projection.sql:ro
+      - ./db/migrations/043_m02_retained_successors.sql:/docker-entrypoint-initdb.d/043_m02_retained_successors.sql:ro
+      - ./db/migrations/044_m02_retained_document_inputs.sql:/docker-entrypoint-initdb.d/044_m02_retained_document_inputs.sql:ro
+      - ./db/migrations/045_m02_broker_ack_never_started.sql:/docker-entrypoint-initdb.d/045_m02_broker_ack_never_started.sql:ro
+      - ./db/migrations/046_m02_http_origin_circuit.sql:/docker-entrypoint-initdb.d/046_m02_http_origin_circuit.sql:ro
+      - ./db/migrations/048_operator_review_export_projection.sql:/docker-entrypoint-initdb.d/048_operator_review_export_projection.sql:ro
+      - ./db/migrations/049_operator_review_actor.sql:/docker-entrypoint-initdb.d/049_operator_review_actor.sql:ro
+      - ./db/migrations/051_m02_http_never_released.sql:/docker-entrypoint-initdb.d/051_m02_http_never_released.sql:ro
+      - ./db/migrations/053_m02_fenced_unbound_recovery.sql:/docker-entrypoint-initdb.d/053_m02_fenced_unbound_recovery.sql:ro
+      - ./db/init/999_grants.sh:/docker-entrypoint-initdb.d/999_grants.sh:ro
+    healthcheck:
+      test:
+        - CMD-SHELL
+        - pg_isready -U "$${POSTGRES_USER}" -d "$${POSTGRES_DB}"
+      interval: 10s
+      timeout: 5s
+      retries: 10
+      start_period: 10s
+    networks:
+      - backend
+    deploy:
+      resources:
+        limits:
+          cpus: "2"
+          memory: 2G
+          pids: 256
+    logging:
+      driver: json-file
+      options:
+        max-size: 10m
+        max-file: "3"
+
+  n8n:
+    image: ${N8N_IMAGE:-docker.n8n.io/n8nio/n8n:2.32.7@sha256:882b126a8ddd0646e7d17ec47630e7704615e4647f3363471859fddc3f8946e2}
+    restart: unless-stopped
+    depends_on:
+      postgres:
+        condition: service_healthy
+    environment:
+      DB_TYPE: postgresdb
+      DB_POSTGRESDB_HOST: postgres
+      DB_POSTGRESDB_PORT: 5432
+      DB_POSTGRESDB_DATABASE: ${POSTGRES_DB:-product_mvp}
+      DB_POSTGRESDB_USER: ${N8N_DB_USER:-product_mvp_n8n}
+      DB_POSTGRESDB_PASSWORD: ${N8N_DB_PASSWORD:?Set N8N_DB_PASSWORD in .env}
+      DB_POSTGRESDB_SCHEMA: n8n
+      N8N_ENCRYPTION_KEY: ${N8N_ENCRYPTION_KEY:?Set N8N_ENCRYPTION_KEY in .env}
+      N8N_HOST: localhost
+      N8N_PORT: 5678
+      N8N_PROTOCOL: http
+      N8N_EDITOR_BASE_URL: http://localhost:${N8N_PORT:-5678}
+      N8N_WEBHOOK_URL: http://localhost:${N8N_PORT:-5678}/
+      N8N_SECURE_COOKIE: "false"
+      N8N_UNVERIFIED_PACKAGES_ENABLED: "false"
+      N8N_RUNNERS_TASK_TIMEOUT: 60
+      N8N_COMPRESSION_NODE_MAX_DECOMPRESSED_SIZE_BYTES: 268435456
+      N8N_COMPRESSION_NODE_MAX_ZIP_ENTRIES: 1000
+      N8N_DIAGNOSTICS_ENABLED: "false"
+      N8N_PERSONALIZATION_ENABLED: "false"
+      EXECUTIONS_DATA_PRUNE: "true"
+      EXECUTIONS_DATA_MAX_AGE: ${N8N_EXECUTIONS_MAX_AGE_HOURS:-336}
+      GENERIC_TIMEZONE: Europe/Kyiv
+      TZ: Europe/Kyiv
+    ports:
+      - 127.0.0.1:${N8N_PORT:-5678}:5678
+    volumes:
+      - n8n_data:/home/node/.n8n
+      - ./n8n/workflows:/files/workflows:ro
+    healthcheck:
+      test:
+        - CMD-SHELL
+        - node -e "fetch('http://127.0.0.1:5678/healthz/readiness').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"
+      interval: 15s
+      timeout: 5s
+      retries: 20
+      start_period: 45s
+    networks:
+      - backend
+    deploy:
+      resources:
+        limits:
+          cpus: "2"
+          memory: 3G
+          pids: 512
+    logging:
+      driver: json-file
+      options:
+        max-size: 10m
+        max-file: "3"
+
+  frontend:
+    image: product-mvp-frontend
+    build:
+      context: ./frontend
+    restart: unless-stopped
+    # WEB_PORT takes precedence; existing WORKER_PORT configurations still work.
+    ports:
+      - 127.0.0.1:${WEB_PORT:-${WORKER_PORT:-8000}}:80
+    healthcheck:
+      test: [CMD, wget, -q, -O, /dev/null, http://127.0.0.1/health/web]
+      interval: 15s
+      timeout: 5s
+      retries: 3
+      start_period: 5s
+    networks:
+      - backend
+    deploy:
+      resources:
+        limits:
+          cpus: "1"
+          memory: 128M
+          pids: 64
+    logging:
+      driver: json-file
+      options:
+        max-size: 5m
+        max-file: "2"
+
+  worker:
+    image: product-mvp-worker
+    build:
+      context: ./worker
+    restart: unless-stopped
+    depends_on:
+      postgres:
+        condition: service_healthy
+    environment:
+      APP_ENV: local
+      LOG_LEVEL: ${LOG_LEVEL:-INFO}
+      DATABASE_URL: postgresql://${WORKER_DB_USER:-product_mvp_worker}:${WORKER_DB_PASSWORD:?Set WORKER_DB_PASSWORD in .env}@postgres:5432/${POSTGRES_DB:-product_mvp}
+      GOOGLE_ENABLED: ${GOOGLE_ENABLED:-false}
+      GOOGLE_OAUTH_CLIENT_FILE: ${GOOGLE_OAUTH_CLIENT_FILE:-/run/secrets/google_oauth_client.json}
+      GOOGLE_TOKEN_FILE: ${GOOGLE_TOKEN_FILE:-/run/secrets/google-token/google_token.json}
+      GOOGLE_EXPECTED_EMAIL: ${GOOGLE_EXPECTED_EMAIL:-}
+      GOOGLE_REQUEST_TIMEOUT_SECONDS: ${GOOGLE_REQUEST_TIMEOUT_SECONDS:-30}
+      GOOGLE_HEADER_SCAN_MAX_ROWS: ${GOOGLE_HEADER_SCAN_MAX_ROWS:-30}
+      GOOGLE_HEADER_SAMPLE_DATA_ROWS: ${GOOGLE_HEADER_SAMPLE_DATA_ROWS:-10}
+      GOOGLE_SCHEMA_MAX_COLUMNS: ${GOOGLE_SCHEMA_MAX_COLUMNS:-300}
+      GOOGLE_PART_SCAN_MAX_ROWS: ${GOOGLE_PART_SCAN_MAX_ROWS:-10000}
+      GOOGLE_GRID_READ_MAX_CELLS: ${GOOGLE_GRID_READ_MAX_CELLS:-50000}
+      AI_ENABLED: ${AI_ENABLED:-false}
+      OPENAI_API_KEY_FILE: ${OPENAI_API_KEY_FILE:-/run/secrets/openai_api_key}
+      OPENAI_PRIMARY_MODEL: ${OPENAI_PRIMARY_MODEL:-gpt-5.6-luna}
+      OPENAI_ESCALATION_MODEL: ${OPENAI_ESCALATION_MODEL:-gpt-5.6-terra}
+      OPENAI_ESCALATION_TARGET_PERCENT: ${OPENAI_ESCALATION_TARGET_PERCENT:-15}
+      OPENAI_ESCALATION_HARD_CAP_PERCENT: ${OPENAI_ESCALATION_HARD_CAP_PERCENT:-20}
+      OPENAI_BUDGET_WARNING_USD: ${OPENAI_BUDGET_WARNING_USD:-10}
+      OPENAI_BUDGET_CRITICAL_USD: ${OPENAI_BUDGET_CRITICAL_USD:-15}
+      OPENAI_BUDGET_HARD_STOP_USD: ${OPENAI_BUDGET_HARD_STOP_USD:-20}
+      OPENAI_MAX_OUTPUT_TOKENS: ${OPENAI_MAX_OUTPUT_TOKENS:-2000}
+      OPENAI_PRIMARY_INPUT_PRICE_PER_MILLION: ${OPENAI_PRIMARY_INPUT_PRICE_PER_MILLION:-0.20}
+      OPENAI_PRIMARY_CACHED_INPUT_PRICE_PER_MILLION: ${OPENAI_PRIMARY_CACHED_INPUT_PRICE_PER_MILLION:-0.02}
+      OPENAI_PRIMARY_OUTPUT_PRICE_PER_MILLION: ${OPENAI_PRIMARY_OUTPUT_PRICE_PER_MILLION:-1.20}
+      OPENAI_ESCALATION_INPUT_PRICE_PER_MILLION: ${OPENAI_ESCALATION_INPUT_PRICE_PER_MILLION:-2.00}
+      OPENAI_ESCALATION_CACHED_INPUT_PRICE_PER_MILLION: ${OPENAI_ESCALATION_CACHED_INPUT_PRICE_PER_MILLION:-0.20}
+      OPENAI_ESCALATION_OUTPUT_PRICE_PER_MILLION: ${OPENAI_ESCALATION_OUTPUT_PRICE_PER_MILLION:-12.00}
+      BROWSER_CONCURRENCY: ${BROWSER_CONCURRENCY:-1}
+      RULES_XLSX_PATH: ${RULES_XLSX_PATH:-/app/reference/rules/Правила_заповнення_товарних_полів.xlsx}
+      COLUMN_SELECTION_CSV_PATH: ${COLUMN_SELECTION_CSV_PATH:-/app/reference/product_column_selection.csv}
+      STORAGE_ROOT: ${STORAGE_ROOT:-/app/storage}
+      RUNTIME_BRIDGE_ENABLED: ${RUNTIME_BRIDGE_ENABLED:-true}
+      RUNTIME_BRIDGE_LIVE_ENABLED: ${RUNTIME_BRIDGE_LIVE_ENABLED:-true}
+      RUNTIME_BRIDGE_TOKEN_FILE: /run/secrets/runtime_bridge_token
+      TZ: Europe/Kyiv
+    volumes:
+      - ./storage:/app/storage
+      - ./config:/app/config:ro
+      - ../rules:/app/reference/rules:ro
+      - ../product_column_selection.csv:/app/reference/product_column_selection.csv:ro
+      - ./secrets/google_oauth_client.json:/run/secrets/google_oauth_client.json:ro
+      - ./secrets/google-token:/run/secrets/google-token:ro
+    secrets:
+      - source: openai_api_key
+        target: openai_api_key
+      - source: runtime_bridge_token
+        target: runtime_bridge_token
+    healthcheck:
+      test:
+        - CMD
+        - python
+        - -c
+        - "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/health/ready', timeout=3)"
+      interval: 15s
+      timeout: 5s
+      retries: 10
+      start_period: 20s
+    networks:
+      - backend
+    shm_size: 1gb
+    deploy:
+      resources:
+        limits:
+          cpus: "4"
+          memory: 8G
+          pids: 1024
+    logging:
+      driver: json-file
+      options:
+        max-size: 10m
+        max-file: "3"
+
+  collection-worker:
+    stop_grace_period: 60s
+    image: product-mvp-worker
+    build:
+      context: ./worker
+    profiles: [collection]
+    restart: "no"
+    init: true
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    depends_on:
+      postgres:
+        condition: service_healthy
+    entrypoint: [product-mvp-collection-worker]
+    environment:
+      DATABASE_URL: postgresql://${WORKER_DB_USER:-product_mvp_worker}:${WORKER_DB_PASSWORD:?Set WORKER_DB_PASSWORD in .env}@postgres:5432/${POSTGRES_DB:-product_mvp}
+      COLLECTION_RUNTIME_MODE: ${COLLECTION_RUNTIME_MODE:-DISABLED}
+      COLLECTION_STORAGE_ROOT: /app/storage/m02
+      COLLECTION_STORAGE_ROOT_ID: ${COLLECTION_STORAGE_ROOT_ID:-m02-local-v1}
+      COLLECTION_POLL_SECONDS: ${COLLECTION_POLL_SECONDS:-2}
+      COLLECTION_WORKER_SLOTS: ${COLLECTION_WORKER_SLOTS:-1}
+      PROJECT_CONFIG_ROOT: /app/config/projects
+      GOOGLE_ENABLED: "false"
+      AI_ENABLED: "false"
+      SEARCH_ENABLED: ${SEARCH_ENABLED:-false}
+      TAVILY_API_KEY_FILE: /run/secrets/tavily_api_key
+      RUNTIME_BRIDGE_ENABLED: "false"
+      RUNTIME_BRIDGE_LIVE_ENABLED: "false"
+      TZ: Europe/Kyiv
+    secrets:
+      - source: tavily_api_key
+        target: tavily_api_key
+    volumes:
+      - m02_materials:/app/storage/m02
+      - ./config:/app/config:ro
+    tmpfs:
+      - /tmp:rw,noexec,nosuid,size=67108864
+    networks: [backend]
+    deploy:
+      resources:
+        limits:
+          cpus: "2"
+          memory: 2G
+          pids: 128
+    logging:
+      driver: json-file
+      options:
+        max-size: 5m
+        max-file: "2"
+
+  snapshot-import:
+    image: product-mvp-worker
+    profiles:
+      - tools
+    restart: "no"
+    depends_on:
+      postgres:
+        condition: service_healthy
+    environment:
+      DATABASE_URL: postgresql://${WORKER_DB_USER:-product_mvp_worker}:${WORKER_DB_PASSWORD:?Set WORKER_DB_PASSWORD in .env}@postgres:5432/${POSTGRES_DB:-product_mvp}
+      RULES_XLSX_PATH: ${RULES_XLSX_PATH:-/app/reference/rules/Правила_заповнення_товарних_полів.xlsx}
+      COLUMN_SELECTION_CSV_PATH: ${COLUMN_SELECTION_CSV_PATH:-/app/reference/product_column_selection.csv}
+      HISTORICAL_SHEETS_ROOT: ${HISTORICAL_SHEETS_ROOT:-/app/reference/google_sheets_csv}
+      BENCHMARK_ROOT: ${BENCHMARK_ROOT:-/app/benchmarks}
+      STORAGE_ROOT: ${STORAGE_ROOT:-/app/storage}
+      TZ: Europe/Kyiv
+    entrypoint:
+      - product-mvp-import-snapshot
+    volumes:
+      - ./storage:/app/storage
+      - ./benchmarks:/app/benchmarks
+      - ./config:/app/config:ro
+      - ../rules:/app/reference/rules:ro
+      - ../product_column_selection.csv:/app/reference/product_column_selection.csv:ro
+      - ../product_project_index.csv:/app/reference/product_project_index.csv:ro
+      - ../google_sheets_csv:/app/reference/google_sheets_csv:ro
+    networks:
+      - backend
+    deploy:
+      resources:
+        limits:
+          cpus: "2"
+          memory: 3G
+          pids: 256
+    logging:
+      driver: json-file
+      options:
+        max-size: 5m
+        max-file: "2"
+
+  supervised-build:
+    image: product-mvp-worker
+    profiles:
+      - tools
+    restart: "no"
+    network_mode: none
+    environment:
+      RULES_XLSX_PATH: ${RULES_XLSX_PATH:-/app/reference/rules/Правила_заповнення_товарних_полів.xlsx}
+      COLUMN_SELECTION_CSV_PATH: ${COLUMN_SELECTION_CSV_PATH:-/app/reference/product_column_selection.csv}
+      HISTORICAL_SHEETS_ROOT: ${HISTORICAL_SHEETS_ROOT:-/app/reference/google_sheets_csv}
+      BENCHMARK_ROOT: ${BENCHMARK_ROOT:-/app/benchmarks}
+      TZ: Europe/Kyiv
+    entrypoint:
+      - product-mvp-build-supervised
+    volumes:
+      - ./benchmarks:/app/benchmarks
+      - ./config:/app/config:ro
+      - ../rules:/app/reference/rules:ro
+      - ../product_column_selection.csv:/app/reference/product_column_selection.csv:ro
+      - ../google_sheets_csv:/app/reference/google_sheets_csv:ro
+    deploy:
+      resources:
+        limits:
+          cpus: "2"
+          memory: 3G
+          pids: 256
+    logging:
+      driver: json-file
+      options:
+        max-size: 5m
+        max-file: "2"
+
+  evidence-capture:
+    image: product-mvp-worker
+    profiles:
+      - tools
+    restart: "no"
+    environment:
+      SUPERVISED_EVIDENCE_ROOT: /app/storage/supervised_evidence
+      TZ: Europe/Kyiv
+    entrypoint:
+      - product-mvp-capture-supervised-evidence
+    volumes:
+      - ./storage:/app/storage
+      - ./config:/app/config:ro
+      - ./benchmarks/supervised_inputs:/app/supervised_inputs:ro
+    networks:
+      - backend
+    deploy:
+      resources:
+        limits:
+          cpus: "2"
+          memory: 3G
+          pids: 256
+    logging:
+      driver: json-file
+      options:
+        max-size: 5m
+        max-file: "2"
+
+  supervised-pair:
+    image: product-mvp-worker
+    profiles:
+      - tools
+    restart: "no"
+    network_mode: none
+    environment:
+      SUPERVISED_PAIR_ROOT: /app/benchmarks/supervised_pairs
+      TZ: Europe/Kyiv
+    entrypoint:
+      - product-mvp-pair-supervised-evidence
+    volumes:
+      - ./storage/supervised_evidence:/app/evidence:ro
+      - ./benchmarks/supervised:/app/supervised:ro
+      - ./benchmarks/supervised_pairs:/app/benchmarks/supervised_pairs
+    deploy:
+      resources:
+        limits:
+          cpus: "2"
+          memory: 3G
+          pids: 256
+    logging:
+      driver: json-file
+      options:
+        max-size: 5m
+        max-file: "2"
+
+  worker-test:
+    image: product-mvp-worker
+    profiles:
+      - tools
+    restart: "no"
+    entrypoint:
+      - python
+      - -m
+      - pytest
+    environment:
+      PROJECT_ROOT: /app
+      PRODUCT_FRONTEND_ROOT: /app/frontend
+      PROJECT_INDEX_PATH: /app/reference/product_project_index.csv
+      HISTORICAL_SHEETS_ROOT: /app/reference/google_sheets_csv
+      COLUMN_SELECTION_CSV_PATH: /app/reference/product_column_selection.csv
+      RULES_XLSX_PATH: /app/reference/rules/Правила_заповнення_товарних_полів.xlsx
+    volumes:
+      - ./compose.yaml:/app/compose.yaml:ro
+      - ./frontend:/app/frontend:ro
+      - ./db:/app/db:ro
+      - ./config:/app/config:ro
+      - ../rules:/app/reference/rules:ro
+      - ../product_column_selection.csv:/app/reference/product_column_selection.csv:ro
+      - ../product_project_index.csv:/app/reference/product_project_index.csv:ro
+      - ../google_sheets_csv:/app/reference/google_sheets_csv:ro
+    networks:
+      - backend
+    deploy:
+      resources:
+        limits:
+          cpus: "4"
+          memory: 8G
+          pids: 512
+    logging:
+      driver: json-file
+      options:
+        max-size: 5m
+        max-file: "2"
+
+  google-auth:
+    build:
+      context: ./worker
+    profiles:
+      - tools
+    restart: "no"
+    environment:
+      GOOGLE_OAUTH_CLIENT_FILE: ${GOOGLE_OAUTH_CLIENT_FILE:-/run/secrets/google_oauth_client.json}
+      GOOGLE_TOKEN_FILE: ${GOOGLE_TOKEN_FILE:-/run/secrets/google-token/google_token.json}
+      GOOGLE_EXPECTED_EMAIL: ${GOOGLE_EXPECTED_EMAIL:-}
+      GOOGLE_OAUTH_CALLBACK_PORT: ${GOOGLE_OAUTH_CALLBACK_PORT:-8090}
+    entrypoint:
+      - product-mvp-google-auth
+    ports:
+      - 127.0.0.1:${GOOGLE_OAUTH_CALLBACK_PORT:-8090}:${GOOGLE_OAUTH_CALLBACK_PORT:-8090}
+    volumes:
+      - ./secrets/google_oauth_client.json:/run/secrets/google_oauth_client.json:ro
+      - ./secrets/google-token:/run/secrets/google-token
+    networks:
+      - backend
+    deploy:
+      resources:
+        limits:
+          cpus: "1"
+          memory: 512M
+          pids: 128
+    logging:
+      driver: json-file
+      options:
+        max-size: 5m
+        max-file: "2"
+
+  migrate:
+    image: postgres:17-alpine@sha256:6f30057d31f5861b66f3545d4821f987aacf1dd920765f0acadea0c58ff975b1
+    profiles:
+      - tools
+    restart: "no"
+    depends_on:
+      postgres:
+        condition: service_healthy
+    environment:
+      PGHOST: postgres
+      PGPORT: 5432
+      PGDATABASE: ${POSTGRES_DB:-product_mvp}
+      PGUSER: ${POSTGRES_USER:-product_mvp_admin}
+      PGPASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in .env}
+    entrypoint:
+      - /bin/sh
+      - /scripts/run_migrations.sh
+    volumes:
+      - ./db/migrations:/migrations:ro
+      - ./db/scripts:/scripts:ro
+    networks:
+      - backend
+    deploy:
+      resources:
+        limits:
+          pids: 64
+    logging:
+      driver: json-file
+      options:
+        max-size: 5m
+        max-file: "2"
+
+  dbtest:
+    image: postgres:17-alpine@sha256:6f30057d31f5861b66f3545d4821f987aacf1dd920765f0acadea0c58ff975b1
+    profiles:
+      - tools
+    restart: "no"
+    depends_on:
+      postgres:
+        condition: service_healthy
+    environment:
+      PGHOST: postgres
+      PGPORT: 5432
+      PGDATABASE: ${POSTGRES_DB:-product_mvp}
+      PGUSER: ${POSTGRES_USER:-product_mvp_admin}
+      PGPASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in .env}
+    entrypoint:
+      - /bin/sh
+      - /tests/run_tests.sh
+    volumes:
+      - ./db/tests:/tests:ro
+    networks:
+      - backend
+    deploy:
+      resources:
+        limits:
+          pids: 64
+    logging:
+      driver: json-file
+      options:
+        max-size: 5m
+        max-file: "2"
+
+  adminer:
+    image: adminer:5-standalone@sha256:73c3e6b38ec134164b44a37217a9dab783528edc136acf67a3e780944f761ce6
+    profiles:
+      - debug
+    restart: "no"
+    depends_on:
+      postgres:
+        condition: service_healthy
+    environment:
+      ADMINER_DEFAULT_SERVER: postgres
+    ports:
+      - 127.0.0.1:8081:8080
+    networks:
+      - backend
+
+volumes:
+  postgres_data:
+  n8n_data:
+  m02_materials:
+
+secrets:
+  runtime_bridge_token:
+    file: ./secrets/runtime_bridge_token
+  openai_api_key:
+    environment: OPENAI_API_KEY
+  tavily_api_key:
+    file: ./secrets/tavily_api_key
+
+networks:
+  backend:
+    driver: bridge

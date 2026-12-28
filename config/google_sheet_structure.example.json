@@ -1,0 +1,21 @@
+{
+  "schemaVersion": "GOOGLE_SHEET_STRUCTURE_EXAMPLE_V1",
+  "purpose": "Read-only spreadsheet structure discovery only; not a runnable Project Context",
+  "google": {
+    "originalSpreadsheetId": "CHANGE_ME",
+    "sheetId": null,
+    "headerRow": null
+  },
+  "schema": {
+    "columnMappings": {},
+    "mappingExampleOnly": {
+      "Part Number": "Part #"
+    },
+    "notes": "Keep columnMappings empty unless this exact employer header was manually approved. SKU and code are not safe Part # aliases. Runtime projects require a separately approved and hash-verified projectContext document like config/projects/P025.json."
+  },
+  "safety": {
+    "readOnly": true,
+    "originalWritebackEnabled": false,
+    "createMissingColumns": false
+  }
+}

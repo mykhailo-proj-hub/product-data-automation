@@ -1,0 +1,1 @@
+"""Packaged web presentation resources."""

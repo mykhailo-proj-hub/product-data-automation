@@ -1,0 +1,16 @@
+*
+!Dockerfile
+!nginx.conf
+!public/
+!public/**
+!package.json
+!package-lock.json
+!tsconfig.json
+!src/
+!src/**
+!scripts/
+!scripts/**
+!tests/
+!tests/**
+!app/
+!app/**
