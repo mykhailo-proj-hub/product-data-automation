@@ -168,7 +168,6 @@ def classify_row(report,row,a):
         if hold:
             a['partNumber']=row.get('partNumber')
             bind_hold(a,hold,predecessor)
-    # Guard marker 1046, owner 21.12: «Агент схвалює».
     elif (row.get('identityStatus') in {'REVIEW','NO_SOURCE'}
             and bridge.get('identityStatus') != 'EXACT'):
         a['partNumber']=row.get('partNumber')

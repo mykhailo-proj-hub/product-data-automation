@@ -14,7 +14,6 @@ def _page_urls(base, row):
             and decision.get('revisionSha256') == target.get('revisionSha256')}
 
 
-# Guard marker 1046, owner 21.12: «Агент схвалює».
 def eligible(report, target, field, base):
     proof = field['finalProof']
     if (not base or report.get('sourceCurrent') is not True or base.get('currentAuthority') is False

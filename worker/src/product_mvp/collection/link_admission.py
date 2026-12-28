@@ -72,7 +72,7 @@ def filter_projection(compact, *, request, official_domains, authority, now, inp
         if external:
             parts=urlsplit(url)
             origin='https://'+parts.netloc
-            # Guard marker: task 1059, reject an ineligible retained address per edge.
+            # Check eligibility separately for each retained link.
             try:
                 exact_origin(origin)
             except CollectionError as error:

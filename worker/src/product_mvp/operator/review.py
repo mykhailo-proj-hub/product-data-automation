@@ -200,7 +200,7 @@ def validate_request(envelope: dict[str, Any], request: dict[str, Any], *, revie
     if action == "APPROVE" and not target["canApprove"]:
         raise OperatorStoreError("Target cannot be approved: " + target["approvalBlockReason"])
     if action == 'APPROVE' and target.get('nameOnlyDescription') and request.get('actor_kind') != 'AI_AGENT':
-        # Guard marker: task 1054 preserves HUMAN authority with the same dependency proof.
+        # Use the same dependency proof for a human approval.
         from product_mvp.operator.name_only_description import approved_name
         final = decorate(envelope, review_events)
         row = next(r for r in final['rows'] if r['rowId'] == target['rowId'])

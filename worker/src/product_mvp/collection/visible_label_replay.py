@@ -147,7 +147,7 @@ def visible_owner_description_sentence(ordered, proof, whole_nodes):
                 or sum(o['rawText'].count(quote) for o in paragraphs) != 1
                 or any(quote in re.split(r'(?<=[.!?])\s+', existing) for existing in whole_nodes)
                 or re.search(r'\b(?:\d{4,}[A-Z]*\b|part\s*#)', quote + remainder, re.I)
-                # Guard marker: task 1068. Check the typographic hyphen without rewriting the quote.
+                # Check the typographic hyphen without rewriting the quote.
                 or re.search(r'\b(?i:[a-z]+[-_\u2010\u2011]?\d+[a-z]*)\b|\b[A-Z]+ \d{2,}[A-Z]*\b', other_text)
                 or re.search(r'(?:^|(?<=\.))\s*(?:correction|erratum|exception)\s*:', remainder, re.I)
                 or re.search(r'\bhome\s*[>›»]\s*\S', quote, re.I)
@@ -157,7 +157,7 @@ def visible_owner_description_sentence(ordered, proof, whole_nodes):
         loc = paragraph['locator']
         sliced = {**paragraph, 'rawText': quote}
         sample = dict(extraction, observations=[sliced if o is paragraph else o for o in observations])
-        # Guard marker: task 1055. Only the two proved occurrences of the own
+        # Only the two proved occurrences of the own
         # model are exempt from the lexical label check; all other guards run.
         for value, coordinates in description_observations(sample, owner, explicit_area=area,
                 own_model_labels={heading['nodeId']: model, loc['nodeId']: model}):

@@ -657,7 +657,6 @@ def _build_final_envelope(base,proposal,run_id,context,root,drafts=(),*,boundary
                     proof = empty_proof(base, source_row, c, fields, run_id, siblings=proposal['choices'])
                     value = ''
                 elif kind == name_only_description.KIND:
-                    # Guard marker: task 1053, owner «Назва як опис» (21.12).
                     if not name_only_description.scope(base, source_row, c):
                         raise ValueError('Name-only Description is outside current evidence scope')
                     proof.update(reasonCode=name_only_description.REASON, reason=c['reason'])
@@ -728,7 +727,7 @@ def _build_final_envelope(base,proposal,run_id,context,root,drafts=(),*,boundary
                         row['status'] = 'HOLD'
             seen.add(key)
             auto = automatic.get(name, {})
-            # Guard marker: task 1068. Keep a resolver conflict on the selected automatic cell.
+            # Keep a resolver conflict on the selected automatic cell.
             if kind == 'AUTOMATIC' and auto.get('reason') == 'MULTIPLE_EXACT_SOURCE_VALUES':
                 error = auto['reason']
             if boundary is not None and (sources_affected(boundary, source_row['rowId'], proof.get('sources', []))

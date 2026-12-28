@@ -41,7 +41,6 @@ def raised_required_fields(connection, report):
                    and b.get('effectiveRole') == 'REQUIRED' and b.get('baseRole') != 'REQUIRED'})
 
 
-# Guard marker: task 1050, owner 21.12 «Лишати порожніми».
 def available(base, row, name):
     if (name not in FIELDS or base.get('currentAuthority') is False
             or row.get('identityStatus') != 'EXACT' or row.get('errorCode')

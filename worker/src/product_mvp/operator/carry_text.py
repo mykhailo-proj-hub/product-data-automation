@@ -38,7 +38,6 @@ def _rebind(payload, mapping, row_id, facts, source_binding):
     return output
 
 
-# Guard marker: task 1039, tightening the reviewed ADR 0051 carry proof.
 def _attested_origin(connection, project, run, key, request, record):
     def reviewed_material(payload):
         material = {k: v for k, v in payload.items() if k not in {'rowId', 'sourceBinding', 'claims'}}

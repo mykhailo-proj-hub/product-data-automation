@@ -1,6 +1,5 @@
 """Carry unchanged FINAL_FIELD approvals to the current FINAL release (ADR 0064, task 1152).
 
-Guard marker: new approval route; merged only on the owner's word.
 Local worker command only. The original is always read from its sealed revision:
 rebuilding an old release would stamp today's binding on yesterday's proof.
 """
