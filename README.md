@@ -39,6 +39,3 @@ flowchart LR
 
 Python, FastAPI, PostgreSQL, TypeScript, React, Docker Compose, Playwright, PyMuPDF, Google Sheets API, OpenAI API.
 
-## Результати
-
-Обидва записи зроблено в тестові таблиці Google і підтверджено повторним читанням.
