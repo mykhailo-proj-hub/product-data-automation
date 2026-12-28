@@ -39,3 +39,36 @@ flowchart LR
 
 Python, FastAPI, PostgreSQL, TypeScript, React, Docker Compose, Playwright, PyMuPDF, Google Sheets API, OpenAI API.
 
+## Локальний запуск
+
+Потрібні Git, запущений Docker із Linux-контейнерами та Docker Compose v2. На Windows або macOS можна використовувати Docker Desktop. Для першої збірки потрібен інтернет, щоб завантажити образи й залежності. Python і Node.js на комп’ютері встановлювати окремо не потрібно.
+
+1. Клонуйте репозиторій і перейдіть до його каталогу.
+
+   ```sh
+   git clone https://github.com/mykhailo-proj-hub/product-data-automation.git
+   cd product-data-automation
+   ```
+
+2. Скопіюйте `.env.example` у `.env`. У PowerShell виконайте `Copy-Item .env.example .env`, у Bash або Zsh — `cp .env.example .env`. Замініть три зразки паролів на різні значення з латинських літер і цифр. Якщо порт 8000 зайнятий, змініть `WEB_PORT` і використовуйте цей порт у посиланнях нижче. Файл `.env` залишається локальним.
+
+3. Зберіть і запустіть PostgreSQL, API та кабінет.
+
+   ```sh
+   docker compose -f compose.quickstart.yaml up -d --build --wait
+   ```
+
+   Під час першого запуску PostgreSQL створить ролі й застосує міграції. Коли сервіси будуть готові, відкрийте [кабінет оператора](http://127.0.0.1:8000/operator). Список проєктів спочатку порожній. [Стан API і бази](http://127.0.0.1:8000/health/ready) має показати `"status": "ready"`.
+
+4. Щоб подивитися стан і журнали або зупинити кабінет, виконайте відповідну команду.
+
+   ```sh
+   docker compose -f compose.quickstart.yaml ps
+   docker compose -f compose.quickstart.yaml logs --tail=100
+   docker compose -f compose.quickstart.yaml down
+   ```
+
+   Команда `down` зберігає локальні томи. Паролі ролей установлюються під час першого запуску з порожнім томом. Якщо змінили `.env` після першого запуску, старий том продовжить використовувати первинні паролі.
+
+Локальна конфігурація запускає кабінет, API та порожню базу. Google Sheets, OpenAI та віддалений збір вимкнені. Для робочого сценарію потрібні окремі налаштування інтеграцій, дозволи й дані. `compose.yaml` описує таке розгортання, частина його конфігурації та матеріалів не входить до публічної копії.
+

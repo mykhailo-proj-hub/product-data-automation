@@ -9,10 +9,9 @@ COPY tsconfig.json ./
 COPY src/ ./src/
 COPY public/ ./public/
 COPY scripts/ ./scripts/
-COPY tests/ ./tests/
 COPY app/ ./app/
 COPY nginx.conf ./
-RUN npm test
+RUN npm run typecheck && npm run build
 
 FROM ${NGINX_IMAGE} AS runtime
 

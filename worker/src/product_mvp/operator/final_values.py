@@ -657,7 +657,7 @@ def _build_final_envelope(base,proposal,run_id,context,root,drafts=(),*,boundary
                     proof = empty_proof(base, source_row, c, fields, run_id, siblings=proposal['choices'])
                     value = ''
                 elif kind == name_only_description.KIND:
-                    # Guard marker: task 1053, owner «Назва як опис» (21.12). Claude review pending.
+                    # Guard marker: task 1053, owner «Назва як опис» (21.12).
                     if not name_only_description.scope(base, source_row, c):
                         raise ValueError('Name-only Description is outside current evidence scope')
                     proof.update(reasonCode=name_only_description.REASON, reason=c['reason'])

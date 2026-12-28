@@ -1,0 +1,58 @@
+name: product-data-automation-quickstart
+
+services:
+  postgres:
+    image: postgres:17-alpine@sha256:6f30057d31f5861b66f3545d4821f987aacf1dd920765f0acadea0c58ff975b1
+    environment:
+      POSTGRES_DB: product_mvp
+      POSTGRES_USER: product_mvp_admin
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in .env}
+      WORKER_DB_USER: product_mvp_worker
+      WORKER_DB_PASSWORD: ${WORKER_DB_PASSWORD:?Set WORKER_DB_PASSWORD in .env}
+      N8N_DB_USER: product_mvp_n8n
+      N8N_DB_PASSWORD: ${N8N_DB_PASSWORD:?Set N8N_DB_PASSWORD in .env}
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+      - ./db/init/000_roles.sh:/docker-entrypoint-initdb.d/000_roles.sh:ro
+      - ./db/init/010_quickstart_migrations.sh:/docker-entrypoint-initdb.d/010_quickstart_migrations.sh:ro
+      - ./db/init/999_grants.sh:/docker-entrypoint-initdb.d/999_grants.sh:ro
+      - ./db/migrations:/migrations:ro
+    healthcheck:
+      test: [CMD, pg_isready, -h, 127.0.0.1, -U, product_mvp_admin, -d, product_mvp]
+      interval: 3s
+      timeout: 3s
+      retries: 30
+
+  worker:
+    build: ./worker
+    environment:
+      DATABASE_URL: postgresql://product_mvp_worker:${WORKER_DB_PASSWORD:?Set WORKER_DB_PASSWORD in .env}@postgres:5432/product_mvp
+      STORAGE_ROOT: /app/storage
+      P1_TABLE_PROJECTION_ENABLED: "false"
+    volumes:
+      - evidence:/app/storage
+    depends_on:
+      postgres:
+        condition: service_healthy
+    healthcheck:
+      test: [CMD, python, -c, "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/health/ready', timeout=3)"]
+      interval: 3s
+      timeout: 4s
+      retries: 20
+
+  frontend:
+    build: ./frontend
+    depends_on:
+      worker:
+        condition: service_healthy
+    ports:
+      - "127.0.0.1:${WEB_PORT:-8000}:80"
+    healthcheck:
+      test: [CMD, wget, -q, -O, /dev/null, http://127.0.0.1/health/web]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+
+volumes:
+  postgres_data:
+  evidence:

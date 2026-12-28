@@ -17,17 +17,14 @@ COPY constraints.txt ./
 RUN python -m pip install --requirement constraints.txt
 
 COPY parser-requirements.txt ./
-RUN --network=none --mount=type=bind,source=wheelhouse,target=/wheelhouse,ro python -m pip install --no-index --find-links=/wheelhouse --require-hashes --requirement parser-requirements.txt
+RUN python -m pip install --require-hashes --requirement parser-requirements.txt
 
 COPY src ./src
 
 COPY build-requirements.txt ./
-RUN --network=none --mount=type=bind,source=wheelhouse,target=/wheelhouse,ro \
-    python -m pip install --no-index --find-links=/wheelhouse --require-hashes --target=/tmp/worker-build --requirement build-requirements.txt \
+RUN python -m pip install --require-hashes --target=/tmp/worker-build --requirement build-requirements.txt \
     && PYTHONPATH=/tmp/worker-build python -m pip install --no-index --no-deps --no-build-isolation "." \
     && rm -rf /tmp/worker-build
-
-COPY tests ./tests
 
 RUN mkdir -p /app/storage/raw /app/storage/media /app/storage/exports /app/storage/config \
     /app/storage/m02 \

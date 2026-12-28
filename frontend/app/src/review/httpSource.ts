@@ -3,7 +3,7 @@ import { ApiError, type OperatorApi } from '../api';
 import { isPhotoAction } from './types';
 import type { ActionInput, CellDetail, LeaveEmptyInput, LeaveEmptyResult, NotFoundInput, NotFoundResult, ReviewSource, TablePage, TableQuery } from './types';
 
-// Server read models (contracts/read-models.md, implemented by Codex as 001 T021 = 002 T008).
+// Server read model endpoints for the review cabinet.
 export class HttpReviewSource implements ReviewSource {
   readonly demo = false;
   private sessionConnection: Promise<void> | null = null;

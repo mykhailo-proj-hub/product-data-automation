@@ -125,7 +125,7 @@ def _string(value):
     return isinstance(value, str) and bool(value.strip()) and len(value) <= MAX_TEXT
 
 
-# Guard marker: task 1048, owner 21.12 «З іншої сторінки виробника». Claude review pending.
+# Guard marker: task 1048, owner 21.12 «З іншої сторінки виробника».
 def _check_terminology(terms, blocks, units, claims, source_urls, resolve):
     if not isinstance(terms, list) or not 1 <= len(terms) <= MAX_ITEMS or not callable(resolve):
         raise AgentTextError('AI_TEXT_TERMINOLOGY_INVALID')

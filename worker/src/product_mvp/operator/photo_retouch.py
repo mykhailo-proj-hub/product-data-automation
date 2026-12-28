@@ -215,7 +215,7 @@ def main(argv=None):
     commands.choices['start'].add_argument('--grayscale', action='store_true')
     commands.choices['start'].add_argument('--out', required=True)
     commands.choices['import'].add_argument('--authorized-project', required=True)
-    commands.choices['import'].add_argument('--tool', required=True, help='who made the copy, for example claude-opus-5-6/code')
+    commands.choices['import'].add_argument('--tool', required=True, help='tool used to create the edited copy')
     commands.choices['import'].add_argument('--apply', action='store_true')
     args = parser.parse_args(argv)
     if args.command == 'start':
